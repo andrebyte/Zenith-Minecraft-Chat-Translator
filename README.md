@@ -3,7 +3,11 @@
 **Zenith Translator** is a powerful, real-time chat monitoring and translation tool for Minecraft. It captures chat messages directly from your `latest.log` and translates them into your preferred language instantly using a sleek, modern GUI.
 
 **Not : Kullanıma bağlı .exe olarak yayınlayabilirim**
+
+
 **Note : Depending on user requirements, I can publish this as an .exe file.**
+
+
 **Notas : Según su uso, puedo lanzarlo como un archivo .exe.**
 ---
 
