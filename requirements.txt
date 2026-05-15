@@ -1,0 +1,5 @@
+deep-translator
+colorama
+customtkinter
+packaging
+pypresence
