@@ -109,8 +109,8 @@ def main():
         client_id = "1504881743482716330"
         rpc = Presence(client_id)
         rpc.connect()
-        btns = [{"label": "🚀 View on GitHub", "url": "https://github.com/placeholder"}]
-        rpc.update(state="Monitoring Chat", details="Zenith Translator", large_image="zenith", buttons=btns)
+        btns = [{"label": "View GitHub Page", "url": "https://github.com/andrebyte/Zenith-Minecraft-Chat-Translator"}]
+        rpc.update(state="Translating...", details="Zenith Translator", large_image="zenith", buttons=btns, start=time.time())
     except Exception:
         pass
 
