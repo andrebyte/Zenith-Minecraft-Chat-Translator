@@ -88,21 +88,21 @@ class MCTranslatorApp(ctk.CTk):
         try:
             self.rpc = Presence(client_id)
             self.rpc.connect()
-            self.update_discord_rpc("Idle")
+            self.update_discord_rpc("Ready to Translate")
         except Exception:
             self.rpc = None
 
     def update_discord_rpc(self, state):
         if self.rpc:
             try:
-                btns = [{"label": "⭐ Star on GitHub", "url": "https://github.com/placeholder"}]
+                btns = [{"label": "View GitHub Page", "url": "https://github.com/andrebyte/Zenith-Minecraft-Chat-Translator"}]
                 self.rpc.update(
                     state=state,
                     details="Translating Minecraft Chat",
                     large_image="zenith", # User's custom icon
                     large_text="Zenith Translator",
                     buttons=btns,
-                    start=time.time() if state == "Running" else None
+                    start=time.time() if state != "Ready to Translate" else None
                 )
             except Exception:
                 self.rpc = None
@@ -312,12 +312,12 @@ class MCTranslatorApp(ctk.CTk):
             self.status_pill.configure(text="Running", fg_color="#12351f", text_color="#a7f3d0")
             self.start_button.configure(state="disabled")
             self.stop_button.configure(state="normal")
-            self.update_discord_rpc("Monitoring Chat")
+            self.update_discord_rpc("Translating...")
         else:
             self.status_pill.configure(text="Ready", fg_color="#18212f", text_color="#a7f3d0")
             self.start_button.configure(state="normal")
             self.stop_button.configure(state="disabled")
-            self.update_discord_rpc("Idle")
+            self.update_discord_rpc("Ready to Translate")
 
     def start_monitoring(self):
         mc_path = self.path_entry.get().strip()
